@@ -1,0 +1,34 @@
+@property --angle{
+    syntax: "<--angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.btn{
+    position: relative;
+    width: 200px;
+    padding: 3px;
+    border-radius: 12px;
+    background-color: rgba(21, 20, 20, 0.667);
+    overflow: hidden;
+}
+
+.btn::before{
+  content: "";
+  position: absolute;
+  background: conic-gradient(from var(-angle),cyan,hotpink,#341f97,cyan);
+  opacity: 0;
+  animation: rotate 2s linear infinite;
+}
+.btn:hover::before{
+    opacity: 1;
+}
+
+.text{
+ color: antiquewhite;
+}
+@keyframes rotate{
+    to{
+        --angle: 360deg;
+    }
+}
